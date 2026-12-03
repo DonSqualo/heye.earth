@@ -9,11 +9,12 @@
   HUGO_VERSION = "0.165.0"
 
 # Vessel (private mastery game) runs on the Hetzner box; Netlify proxies it so it lives at
-# heye.earth/mastery/. Code + deploy: ~/code/vessel.
+# heye.earth/mastery/. Code + deploy: ~/code/vessel. (No /mastery -> /mastery/ rule: Netlify
+# matches both forms, so such a rule redirects to itself.)
 [[redirects]]
   from = "/mastery"
-  to = "/mastery/"
-  status = 301
+  to = "https://ring.heye.earth/mastery/"
+  status = 200
   force = true
 
 [[redirects]]
