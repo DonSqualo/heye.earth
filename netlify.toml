@@ -8,6 +8,20 @@
 [build.environment]
   HUGO_VERSION = "0.165.0"
 
+# Vessel (private mastery game) runs on the Hetzner box; Netlify proxies it so it lives at
+# heye.earth/mastery/. Code + deploy: ~/code/vessel.
+[[redirects]]
+  from = "/mastery"
+  to = "/mastery/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mastery/*"
+  to = "https://ring.heye.earth/mastery/:splat"
+  status = 200
+  force = true
+
 # old super.so URLs had no trailing slash; Netlify's pretty URLs serve both forms
 [[headers]]
   for = "/assets/*"
